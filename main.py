@@ -30,6 +30,10 @@ JOKE = (
 
 
 def main() -> None:
+    # The gate takes 1 to 200 UTF-8 characters, one line, not only white
+    # space; fail loudly here rather than shipping an invalid entry.
+    if not 1 <= len(JOKE) <= 200 or "\n" in JOKE or not JOKE.strip():
+        raise ValueError("JOKE must be one line of 1 to 200 characters")
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(JOKE, encoding="utf-8")
